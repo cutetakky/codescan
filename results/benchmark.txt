@@ -1,0 +1,43 @@
+case             label      codescan lexical
+py_concat        vulnerable flag     flag     ok
+py_fstring       vulnerable flag     -        ok
+py_percent       vulnerable flag     flag     ok
+py_format        vulnerable flag     -        ok
+py_variable      vulnerable flag     -        ok
+py_multiline     vulnerable flag     -        ok
+py_django_raw    vulnerable flag     flag     ok
+py_alias         vulnerable flag     -        ok
+py_augassign     vulnerable -        -        MISS
+py_helper        vulnerable -        flag     MISS
+py_join          vulnerable -        -        MISS
+py_attribute     vulnerable -        flag     MISS
+py_param_qmark   safe       -        -        ok
+py_param_pct     safe       -        -        ok
+py_param_named   safe       -        -        ok
+py_const_concat  safe       -        flag     ok
+py_const_var     safe       -        -        ok
+py_orm           safe       -        -        ok
+py_log_only      safe       -        flag     ok
+py_comment       safe       -        flag     ok
+py_const_table   safe       flag     flag     FALSE ALARM
+py_int_cast      safe       flag     flag     FALSE ALARM
+py_whitelist     safe       flag     flag     FALSE ALARM
+py_ui_text       safe       flag     flag     FALSE ALARM
+js_concat        vulnerable flag              ok
+js_template      vulnerable flag              ok
+js_multiline     vulnerable -                 MISS
+php_interp       vulnerable flag              ok
+php_concat       vulnerable flag              ok
+java_concat      vulnerable flag              ok
+js_param         safe       -                 ok
+js_const         safe       -                 ok
+js_ui_text       safe       flag              FALSE ALARM
+php_prepared     safe       -                 ok
+java_prepared    safe       -                 ok
+java_ui_text     safe       flag              FALSE ALARM
+
+group                         TP  FP  FN  TN  precision recall    F1
+Python, syntax-tree tier       8   4   4   8       0.67   0.67  0.67
+Python, lexical baseline       5   7   7   5       0.42   0.42  0.42
+Other languages, regex tier    5   2   1   4       0.71   0.83  0.77
+All cases, codescan           13   6   5  12       0.68   0.72  0.70

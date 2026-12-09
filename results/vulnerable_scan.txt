@@ -1,0 +1,57 @@
+
+samples/vulnerable\Login.java
+  line 12   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
+            > return MessageDigest.getInstance("MD5").digest(password.getBytes());
+
+samples/vulnerable\app.js
+  line 5    [HIGH  ] SEC001  Hardcoded secret - load it from an environment variable or config file
+            > const apiKey = "sk_test_1234567890abcdef";
+  line 8    [HIGH  ] SQL001  SQL query built by string concatenation - use parameterized queries
+            > return db.query("SELECT * FROM users WHERE id = " + id);
+  line 12   [HIGH  ] SQL002  SQL query built with a template literal - use parameterized queries
+            > return db.query(`SELECT * FROM users WHERE name = '${name}'`);
+  line 16   [HIGH  ] CMD002  Shell command built from variables - possible command injection
+            > exec("ping " + host);
+  line 20   [HIGH  ] EVAL001  eval() runs arbitrary code - avoid it
+            > return eval(expression);
+  line 24   [MEDIUM] XSS001  Writing raw HTML to the page - possible XSS, use textContent or sanitize
+            > document.getElementById("message").innerHTML = text;
+  line 28   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
+            > return crypto.createHash("md5").update(data).digest("hex");
+
+samples/vulnerable\app.py
+  line 10   [HIGH  ] SEC001  Hardcoded secret - load it from an environment variable or config file
+            > DB_PASSWORD = "SuperSecret123"
+  line 14   [HIGH  ] SQL001  SQL query built from variables - pass values as parameters instead
+            > cur.execute("SELECT * FROM users WHERE name = '" + name + "'")
+  line 20   [HIGH  ] SQL001  Executes 'query', a SQL string built from variables on line 19 - pass values as parameters instead
+            > cur.execute(query)
+  line 24   [HIGH  ] EVAL001  eval() runs arbitrary code - avoid it
+            > return eval(expression)
+  line 28   [MEDIUM] CMD001  os.system runs a shell command - use subprocess.run with a list of arguments
+            > os.system("ping " + host)
+  line 29   [HIGH  ] CMD002  shell=True - possible command injection, pass a list of arguments instead
+            > subprocess.run("nslookup " + host, shell=True)
+  line 33   [MEDIUM] DES001  pickle can run code when loading untrusted data - use json instead
+            > return pickle.loads(blob)
+  line 37   [MEDIUM] DES002  yaml.load without a Loader - use yaml.safe_load
+            > return yaml.load(text)
+  line 41   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
+            > return hashlib.md5(data).hexdigest()
+  line 46   [MEDIUM] TLS001  verify=False disables TLS certificate checks
+            > return requests.get(url, verify=False).text
+  line 47   [LOW   ] PY001  Bare 'except:' hides errors - catch specific exceptions
+            > except:
+
+samples/vulnerable\page.php
+  line 5    [HIGH  ] SQL003  PHP variable interpolated into SQL - use prepared statements
+            > $result = mysqli_query($conn, "SELECT * FROM users WHERE id = $id");
+  line 7    [HIGH  ] CMD001  Shell command built from a variable - possible command injection
+            > system("ping " . $_GET["host"]);
+  line 9    [MEDIUM] XSS002  User input echoed without escaping - possible XSS, use htmlspecialchars()
+            > echo "Hello " . $_GET["name"];
+  line 11   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
+            > $hash = md5($_POST["password"]);
+
+4 files, 102 lines scanned - 12 HIGH, 6 MEDIUM, 5 LOW, 0 INFO
+HTML report written to results/vulnerable_report.html

@@ -1,0 +1,186 @@
+[
+  {
+    "file": "samples/vulnerable\\Login.java",
+    "line": 12,
+    "rule": "CRY001",
+    "severity": "LOW",
+    "message": "Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords",
+    "code": "return MessageDigest.getInstance(\"MD5\").digest(password.getBytes());"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 5,
+    "rule": "SEC001",
+    "severity": "HIGH",
+    "message": "Hardcoded secret - load it from an environment variable or config file",
+    "code": "const apiKey = \"sk_test_1234567890abcdef\";"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 8,
+    "rule": "SQL001",
+    "severity": "HIGH",
+    "message": "SQL query built by string concatenation - use parameterized queries",
+    "code": "return db.query(\"SELECT * FROM users WHERE id = \" + id);"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 12,
+    "rule": "SQL002",
+    "severity": "HIGH",
+    "message": "SQL query built with a template literal - use parameterized queries",
+    "code": "return db.query(`SELECT * FROM users WHERE name = '${name}'`);"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 16,
+    "rule": "CMD002",
+    "severity": "HIGH",
+    "message": "Shell command built from variables - possible command injection",
+    "code": "exec(\"ping \" + host);"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 20,
+    "rule": "EVAL001",
+    "severity": "HIGH",
+    "message": "eval() runs arbitrary code - avoid it",
+    "code": "return eval(expression);"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 24,
+    "rule": "XSS001",
+    "severity": "MEDIUM",
+    "message": "Writing raw HTML to the page - possible XSS, use textContent or sanitize",
+    "code": "document.getElementById(\"message\").innerHTML = text;"
+  },
+  {
+    "file": "samples/vulnerable\\app.js",
+    "line": 28,
+    "rule": "CRY001",
+    "severity": "LOW",
+    "message": "Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords",
+    "code": "return crypto.createHash(\"md5\").update(data).digest(\"hex\");"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 10,
+    "rule": "SEC001",
+    "severity": "HIGH",
+    "message": "Hardcoded secret - load it from an environment variable or config file",
+    "code": "DB_PASSWORD = \"SuperSecret123\""
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 14,
+    "rule": "SQL001",
+    "severity": "HIGH",
+    "message": "SQL query built from variables - pass values as parameters instead",
+    "code": "cur.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 20,
+    "rule": "SQL001",
+    "severity": "HIGH",
+    "message": "Executes 'query', a SQL string built from variables on line 19 - pass values as parameters instead",
+    "code": "cur.execute(query)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 24,
+    "rule": "EVAL001",
+    "severity": "HIGH",
+    "message": "eval() runs arbitrary code - avoid it",
+    "code": "return eval(expression)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 28,
+    "rule": "CMD001",
+    "severity": "MEDIUM",
+    "message": "os.system runs a shell command - use subprocess.run with a list of arguments",
+    "code": "os.system(\"ping \" + host)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 29,
+    "rule": "CMD002",
+    "severity": "HIGH",
+    "message": "shell=True - possible command injection, pass a list of arguments instead",
+    "code": "subprocess.run(\"nslookup \" + host, shell=True)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 33,
+    "rule": "DES001",
+    "severity": "MEDIUM",
+    "message": "pickle can run code when loading untrusted data - use json instead",
+    "code": "return pickle.loads(blob)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 37,
+    "rule": "DES002",
+    "severity": "MEDIUM",
+    "message": "yaml.load without a Loader - use yaml.safe_load",
+    "code": "return yaml.load(text)"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 41,
+    "rule": "CRY001",
+    "severity": "LOW",
+    "message": "Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords",
+    "code": "return hashlib.md5(data).hexdigest()"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 46,
+    "rule": "TLS001",
+    "severity": "MEDIUM",
+    "message": "verify=False disables TLS certificate checks",
+    "code": "return requests.get(url, verify=False).text"
+  },
+  {
+    "file": "samples/vulnerable\\app.py",
+    "line": 47,
+    "rule": "PY001",
+    "severity": "LOW",
+    "message": "Bare 'except:' hides errors - catch specific exceptions",
+    "code": "except:"
+  },
+  {
+    "file": "samples/vulnerable\\page.php",
+    "line": 5,
+    "rule": "SQL003",
+    "severity": "HIGH",
+    "message": "PHP variable interpolated into SQL - use prepared statements",
+    "code": "$result = mysqli_query($conn, \"SELECT * FROM users WHERE id = $id\");"
+  },
+  {
+    "file": "samples/vulnerable\\page.php",
+    "line": 7,
+    "rule": "CMD001",
+    "severity": "HIGH",
+    "message": "Shell command built from a variable - possible command injection",
+    "code": "system(\"ping \" . $_GET[\"host\"]);"
+  },
+  {
+    "file": "samples/vulnerable\\page.php",
+    "line": 9,
+    "rule": "XSS002",
+    "severity": "MEDIUM",
+    "message": "User input echoed without escaping - possible XSS, use htmlspecialchars()",
+    "code": "echo \"Hello \" . $_GET[\"name\"];"
+  },
+  {
+    "file": "samples/vulnerable\\page.php",
+    "line": 11,
+    "rule": "CRY001",
+    "severity": "LOW",
+    "message": "Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords",
+    "code": "$hash = md5($_POST[\"password\"]);"
+  }
+]

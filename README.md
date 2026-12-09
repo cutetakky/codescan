@@ -13,6 +13,12 @@ internet connection to set up, to scan, or to read the report.
 | `setup_env.py` | Environment check and self-test (Windows, macOS, Linux) |
 | `benchmark.py` | The 36-case test used in the research paper |
 | `guideline.pdf` | The research paper: features, theory, and test results |
+| `HOW_TO_RUN.md` | Step-by-step guide to set up and run the program |
+| `samples/` | Sample test files: vulnerable and safe code |
+| `results/` | Real scan results for the sample files |
+| `python-3.13.8-amd64.exe` | Python installer, used by `setup.bat` when Python is missing |
+
+For step-by-step instructions, see [HOW_TO_RUN.md](HOW_TO_RUN.md).
 
 ## Set up
 
