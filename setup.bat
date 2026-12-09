@@ -24,7 +24,9 @@ rem /quiet            = install without showing the installer windows
 rem InstallAllUsers=0 = install for the current user only
 rem PrependPath=1     = make the "python" command available
 rem Include_launcher=1 = also install the "py" command
-"%INSTALLER%" /quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1
+rem InstallLauncherAllUsers=0 = install "py" for the current user only, so
+rem                             no administrator password is needed
+"%INSTALLER%" /quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 InstallLauncherAllUsers=0
 if errorlevel 1 goto install_failed
 echo.
 echo Python is installed. Close this window, open a new one, and run setup.bat again.

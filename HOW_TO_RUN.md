@@ -91,7 +91,7 @@ Summary:
 
 | Scan | Files | Lines | HIGH | MEDIUM | LOW | INFO |
 | --- | --- | --- | --- | --- | --- | --- |
-| `samples/vulnerable` | 4 | 102 | 12 | 6 | 5 | 0 |
+| `samples/vulnerable` | 4 | 102 | 13 | 6 | 5 | 0 |
 | `samples/safe` | 3 | 63 | 0 | 0 | 0 | 0 |
 
 Example of the console output:
@@ -104,14 +104,12 @@ samples/vulnerable\app.py
             > cur.execute("SELECT * FROM users WHERE name = '" + name + "'")
 ```
 
-### One mistake the scanner misses
+### Remember
 
-`samples/vulnerable/Login.java` line 8 builds a SQL query by string
-concatenation, but it is not reported. The SQL text contains a single quote
-(`name = '`), and the pattern-matching rule used for non-Python languages
-stops at that quote. The same mistake in `app.py` is caught, because Python
-files are checked with the syntax tree. This is a known limit of the tool:
-a clean report does not prove the code is safe.
+Every planted mistake in `samples/vulnerable` is reported, and
+`samples/safe` gives no findings. Real projects are harder: the scanner
+can still miss problems and raise false alarms (see `results/benchmark.txt`
+and `guideline.pdf`). A clean report does not prove the code is safe.
 
 ## Problems
 

@@ -73,8 +73,12 @@ LONG_FUNCTION = 60
 REGEX_RULES = [
     # SQL001: a quoted text containing a SQL word, followed by "+" or "." and
     # then a name. Example:  "SELECT * FROM users WHERE id = " + id
+    # The pattern has two halves joined by "|" (meaning "or"): one for texts
+    # in "double quotes" and one for texts in 'single quotes'. Keeping them
+    # apart lets a double-quoted text contain a single quote, as in
+    # "... WHERE name = '" + name, which is very common in SQL.
     ("SQL001", "HIGH", NON_PY,
-     re.compile(r"""["'][^"'\n]*\b(SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b[^"'\n]*["']\s*[+.]\s*[\w$(]""", re.I),
+     re.compile(r"""(?:"[^"\n]*\b(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b[^"\n]*"|'[^'\n]*\b(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b[^'\n]*')\s*[+.]\s*[\w$(]""", re.I),
      "SQL query built by string concatenation - use parameterized queries"),
     # SQL002: a JavaScript template text (`...`) with a SQL word and a ${...}
     # blank. Example:  `SELECT * FROM users WHERE id = ${id}`

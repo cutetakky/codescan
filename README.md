@@ -30,13 +30,14 @@ For step-by-step instructions, see [HOW_TO_RUN.md](HOW_TO_RUN.md).
 The set-up checks Python, runs a short self-test, and on Windows creates a
 `codescan` shortcut. It downloads nothing.
 
-### If Python is not installed and the computer has no internet
+### If Python is not installed
 
-1. On any computer with internet, download the Windows installer for
-   Python 3.8 or newer from python.org (a file named like
-   `python-3.x.x-amd64.exe`).
-2. Copy that file into this folder, next to `setup.bat`.
-3. Run `setup.bat`. It installs Python from that file, with no internet.
+Nothing extra is needed. The Python installer
+(`python-3.13.8-amd64.exe`) is included in this folder.
+
+1. Run `setup.bat`. It installs Python from that file, with no internet.
+2. When it says Python is installed, close the window and run `setup.bat`
+   again.
 
 ## Use
 

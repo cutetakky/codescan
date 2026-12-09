@@ -1,6 +1,14 @@
 [
   {
     "file": "samples/vulnerable\\Login.java",
+    "line": 8,
+    "rule": "SQL001",
+    "severity": "HIGH",
+    "message": "SQL query built by string concatenation - use parameterized queries",
+    "code": "return statement.executeQuery(\"SELECT * FROM users WHERE name = '\" + name + \"'\");"
+  },
+  {
+    "file": "samples/vulnerable\\Login.java",
     "line": 12,
     "rule": "CRY001",
     "severity": "LOW",

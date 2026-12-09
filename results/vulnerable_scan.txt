@@ -1,5 +1,7 @@
 
 samples/vulnerable\Login.java
+  line 8    [HIGH  ] SQL001  SQL query built by string concatenation - use parameterized queries
+            > return statement.executeQuery("SELECT * FROM users WHERE name = '" + name + "'");
   line 12   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
             > return MessageDigest.getInstance("MD5").digest(password.getBytes());
 
@@ -53,5 +55,5 @@ samples/vulnerable\page.php
   line 11   [LOW   ] CRY001  Weak hash (MD5/SHA1) - use SHA-256, or bcrypt/argon2 for passwords
             > $hash = md5($_POST["password"]);
 
-4 files, 102 lines scanned - 12 HIGH, 6 MEDIUM, 5 LOW, 0 INFO
+4 files, 102 lines scanned - 13 HIGH, 6 MEDIUM, 5 LOW, 0 INFO
 HTML report written to results/vulnerable_report.html
